@@ -1,5 +1,5 @@
 import React, { useContext, useState, useEffect } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Modal, TextInput } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Modal, TextInput, Alert, Platform } from 'react-native';
 import { AppContext } from '../../context/AppContext';
 
 // Daftar koefisien MET untuk kalkulasi kalori otomatis
@@ -44,7 +44,6 @@ export default function DashboardScreen() {
     const selected = ACTIVITY_MET_LIST.find(a => a.value === newActivity);
     const durationMin = parseFloat(newDuration) || 0;
     if (selected && durationMin > 0) {
-      // Rumus: MET * 3.5 * berat / 200 * menit
       const cal = Math.round(selected.met * 3.5 * userWeight / 200 * durationMin);
       setCalculatedAddCalories(cal);
     } else {
@@ -93,9 +92,21 @@ export default function DashboardScreen() {
     setIsEditModalVisible(false);
   };
 
+  // Fungsi hapus data lintas platform (HP & Web Browser)
   const triggerDelete = (id: string) => {
-    const confirmDelete = confirm("Apakah Anda yakin ingin menghapus aktivitas olahraga ini?");
-    if (confirmDelete) deleteWorkout(id);
+    if (Platform.OS === 'web') {
+      const confirmWeb = window.confirm("Apakah Anda yakin ingin menghapus aktivitas olahraga ini?");
+      if (confirmWeb) deleteWorkout(id);
+    } else {
+      Alert.alert(
+        "Hapus Aktivitas",
+        "Apakah Anda yakin ingin menghapus aktivitas olahraga ini?",
+        [
+          { text: "Batal", style: "cancel" },
+          { text: "Hapus", style: "destructive", onPress: () => deleteWorkout(id) }
+        ]
+      );
+    }
   };
 
   return (
@@ -305,14 +316,10 @@ const styles = StyleSheet.create({
   miniCardLabel: { fontSize: 12, color: '#7A869A', fontWeight: '500' },
   miniCardValue: { fontSize: 18, fontWeight: '700', color: '#172B4D', marginTop: 2 },
   miniUnit: { fontSize: 12, fontWeight: '500', color: '#7A869A' },
-  
-  // Header Seksi Latihan
   sectionHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   sectionTitle: { fontSize: 20, fontWeight: '800', color: '#172B4D' },
   toggleAddButton: { backgroundColor: '#0052FF', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
   toggleAddButtonText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
-
-  // Desain Form Dropdown/Selection Inline Baru
   inlineFormCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DFE1E6', borderRadius: 16, padding: 16, marginBottom: 16 },
   dropdownTrigger: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F4F5F7', padding: 12, borderRadius: 10, marginTop: 4, marginBottom: 8 },
   dropdownTriggerText: { fontSize: 15, color: '#172B4D', fontWeight: '500' },
@@ -322,16 +329,12 @@ const styles = StyleSheet.create({
   dropdownItemText: { fontSize: 14, color: '#172B4D' },
   inputLabel: { fontSize: 12, fontWeight: '700', color: '#7A869A', marginTop: 6 },
   textInput: { backgroundColor: '#F4F5F7', borderRadius: 10, padding: 12, fontSize: 15, color: '#172B4D', marginTop: 4, marginBottom: 12 },
-  
-  // Tampilan Kalori Otomatis
   autoCalorieContainer: { backgroundColor: '#FFF9E6', padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#FFE399', marginBottom: 16 },
   autoCalorieLabel: { fontSize: 12, fontWeight: '700', color: '#B27D00' },
   autoCalorieValue: { fontSize: 22, fontWeight: '800', color: '#FFAB00', marginVertical: 2 },
   weightHint: { fontSize: 11, color: '#7A869A', fontStyle: 'italic' },
   submitWorkoutButton: { backgroundColor: '#36B37E', padding: 14, borderRadius: 10, alignItems: 'center' },
   submitWorkoutButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
-
-  // List Item Latihan
   workoutItem: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: '#E8EDF2', marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   workoutDetailsContainer: { flex: 1 },
   workoutActivity: { fontSize: 16, fontWeight: '700', color: '#172B4D' },
@@ -341,8 +344,6 @@ const styles = StyleSheet.create({
   editButton: { backgroundColor: '#EAEFFF', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
   deleteButton: { backgroundColor: '#FFEBEB', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
   actionButtonText: { fontSize: 12, fontWeight: '600', color: '#172B4D' },
-
-  // Modal Overlay
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.4)', justifyContent: 'center', alignItems: 'center' },
   modalContent: { backgroundColor: '#FFFFFF', width: '85%', maxWidth: 420, borderRadius: 20, padding: 24 },
   modalTitle: { fontSize: 18, fontWeight: '800', color: '#172B4D', marginBottom: 12 },
