@@ -1,56 +1,55 @@
-# Welcome to your Expo app 👋
+# 🏃‍♂️ FitLifeApp (FinalPM-Kelompok6)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+FitLifeApp adalah aplikasi React Native modern berbasis **Expo Router** untuk mencatat, memantau, dan menganalisis aktivitas olahraga serta hidrasi harian pengguna. Aplikasi ini dirancang khusus untuk memenuhi tugas Final Project Mata Kuliah Pemrograman Mobile (Kelompok 6).
 
-## Get started
+## ✨ Fitur Unggulan
 
-1. Install dependencies
+- **📝 Pencatatan Aktivitas (CRUD)**: Tambah, lihat, ubah, dan hapus riwayat olahraga harian dengan estimasi pembakaran kalori otomatis menggunakan rumus ilmiah MET.
+- **💧 Manajemen Hidrasi**: Pantau asupan air minum harian dengan fitur target kustom, grafik historis 7 hari terakhir, dan opsi tombol cepat (*quick-add*).
+- **📊 Visualisasi Data Interaktif**: Grafik batang multi-warna untuk distribusi kalori per aktivitas, serta ringkasan total energi yang terbakar.
+- **⚡ Streak Counter & BMI Calculator**: Fitur gamifikasi penghitung *streak* harian dan kalkulator otomatis Indeks Massa Tubuh (BMI) berdasarkan tinggi dan berat badan pengguna.
+- **🔒 Auth Guard & State Persistence**: Sistem navigasi terlindungi (*protected routing*) dan penyimpanan state persisten (berjalan secara offline menggunakan `AsyncStorage`).
 
+## 🛠️ Tech Stack & Arsitektur
+
+Proyek ini dibangun mengikuti praktik industri terbaik:
+- **Framework**: [Expo](https://expo.dev/) (~54.0.0) + React Native (0.81.5)
+- **Routing**: Expo Router v6 (File-based routing)
+- **State Management**: React Context API (`useAppContext` custom hook)
+- **Local Storage**: `@react-native-async-storage/async-storage` (2.2.0)
+- **UI/UX**: Custom UI Components, SafeAreaView, Responsive Layouts
+- **Language**: TypeScript & JavaScript
+
+## 🚀 Cara Menjalankan Proyek
+
+1. **Clone repository ini:**
+   ```bash
+   git clone https://github.com/Qiyamipsz/FinalPM-Kelompok6.git
+   ```
+
+2. **Masuk ke direktori proyek:**
+   ```bash
+   cd FinalPM-Kelompok6
+   ```
+
+3. **Install dependensi:**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+4. **Jalankan aplikasi (Development Server):**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+5. **Pilih platform:** 
+   Tekan `a` untuk Android, `i` untuk iOS, atau scan QR Code menggunakan aplikasi **Expo Go** di HP kamu.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 👥 Kontributor (Kelompok 6)
+- **Anggota 1** - [NIM] - [Peran]
+- **Anggota 2** - [NIM] - [Peran]
+- *(Silakan disesuaikan dengan nama anggota aslinya)*
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+*Dibuat dengan ❤️ untuk Final Project Pemrograman Mobile.*

@@ -10,6 +10,7 @@ import {
   Alert,
   Platform,
   Share,
+  Animated,
 } from 'react-native';
 import { useAppContext } from '../../hooks/use-app-context';
 import { StatCard } from '../../components/StatCard';
@@ -26,6 +27,16 @@ const ACTIVITY_MET_LIST = [
 ];
 
 export default function DashboardScreen() {
+  const fadeAnim = useState(new Animated.Value(0))[0];
+
+  useEffect(() => {
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 600,
+      useNativeDriver: true,
+    }).start();
+  }, [fadeAnim]);
+
   const {
     user,
     logoutUser,
@@ -195,6 +206,7 @@ export default function DashboardScreen() {
         </TouchableOpacity>
       </View>
 
+      <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: fadeAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
       {/* 2. BANNER SAPAAN + STREAK */}
       <View style={styles.welcomeBanner}>
         <View style={styles.welcomeRow}>
@@ -385,6 +397,7 @@ export default function DashboardScreen() {
           </View>
         )
       )}
+      </Animated.View>
 
       {/* MODAL EDIT AKTIVITAS */}
       <Modal visible={isEditModalVisible} transparent animationType="fade">
